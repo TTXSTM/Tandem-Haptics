@@ -1,5 +1,14 @@
 # Tandem Haptics releases
 
+## 0.4.1 · My cues
+
+- Open **My cues** to confirm your age before viewing personal profiles. Use **Back** to return to the game settings without enabling them.
+- Replaced the dedicated mod filter with a Sounds filter. Filter by sounds, clicks or animations across supported mods. Search by mod ID to narrow the results.
+- Close personal cues to stop their preview and clear the last event from the header. Opening the world to LAN also revokes access.
+- Existing profiles and individual event settings remain compatible.
+
+Replace the previous Tandem JAR. Requires Minecraft Java 1.21.4, Java 21, Fabric Loader 0.16.10+ and Fabric API 0.119.2+ for 1.21.4. No server plugin is required.
+
 ## 0.4.0 · First public alpha
 
 - Added separate settings for game events, optional mod integrations and local profiles. Only damage, XP gain and advancements start selected.

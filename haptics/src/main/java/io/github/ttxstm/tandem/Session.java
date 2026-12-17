@@ -55,6 +55,14 @@ final class Session {
         if(link!=null)link.stop();
         series=null;waveAt=0;
     }
+    boolean personalAllowed(){return valid && solo && personal;}
+    void revokePersonal(){
+        personal=false;
+        clearTarget();
+        stopPreview();
+        lastEvent=reason="";
+        message=null;
+    }
     void direction(){
         if(selected==null || !selected.reversible())return;
         if(link!=null)link.stop();
@@ -68,7 +76,7 @@ final class Session {
     void tick(boolean valid,boolean menu,boolean solo,boolean ru) {
         this.ru=ru;this.valid=valid;this.menu=menu;this.solo=solo;
         long ms=now();
-        if(!solo) {personal=false;clearTarget();}
+        if(personal && (!solo || !valid))revokePersonal();
         if(!valid || active() && (ms-lastTick>3000 || ms-began>=1_800_000)
                 || running && mode!=0 && (link==null || link.phase()!=LocalLink.Phase.ACTIVE)) {
             if(active() || link!=null)stop();
@@ -76,7 +84,7 @@ final class Session {
         }
         lastTick=ms;
         if(learning() && (ms>=captureUntil || !solo)) {
-            captureUntil=0;clearTarget();
+            captureUntil=0;revokePersonal();
             message=tr("Событий найдено: ","Events found: ")+library.history.size()+tr(" · Открой настройки"," · Open settings");
         }
         if(menu){motion.cancel();cancelClip();inspectedClip=null;stopPreview();}
@@ -144,6 +152,7 @@ final class Session {
         if(running && !menu) play("test",new Effect(true,1,250,0),false,false);
     }
     boolean preview(String id, Effect e){
+        if(Library.custom(id) && !personalAllowed())return false;
         if(!canOutput()){reason=tr("Выбери мотор и проверь лимит","Choose a motor and check the limit");return false;}
         return play(id,e,false,true);
     }

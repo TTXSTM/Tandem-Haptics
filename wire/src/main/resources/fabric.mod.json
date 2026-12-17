@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "tandem_wire",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "name": "Tandem Events",
   "description": "One-byte event format for Tandem clients and servers.",
   "authors": [

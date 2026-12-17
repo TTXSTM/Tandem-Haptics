@@ -30,7 +30,7 @@ The final paths are `config/tandem-sounds.txt` and `config/tandem-timeline.txt`.
 ### Fabric and NeoForge
 
 1. Enter a private singleplayer world with LAN sharing off.
-2. Press **H**, open **My cues** and check the preset name. The feature is for adults only and requires confirmation for each session.
+2. Press **H**, open **My cues** and confirm you are 18 or older for this session. Check the preset name in the header after confirmation.
 3. Use the **Enabled** filter to review the clips. For a clean test, disable unrelated cues, including damage, XP gain and advancements.
 4. Choose **Device → Preview → Play**. Right-click the target entity within six blocks before the animation starts. Watch the preview as the animation plays.
 5. Press **H** to end the session. Press **H** again to edit the settings.

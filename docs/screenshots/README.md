@@ -26,4 +26,10 @@ In **Preview**, click **Play** and tap **K**. The test pulse appears above the c
 
 ![Tandem waveform at the top of the screen and a 250 ms test cue in Preview](04-hud.png)
 
+## Personal controls
+
+**My cues** shows a confirmation screen first. The profile name and event list are available only after confirmation. Choose **Back** to continue using the general settings.
+
+![The My cues tab with the one-session age prompt and Back button](05-my-cues.png)
+
 [Player guide](../guide.md) · [Back to Tandem](../../README.md)

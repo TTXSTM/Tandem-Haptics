@@ -67,11 +67,13 @@ A vibration series lasts at most two seconds. A new series may be delayed after 
 
 Personal events are opt-in for adults in a private singleplayer world with LAN sharing off. They are disabled when the session ends. The Fabric mod does not include third-party mods, worlds or preset files.
 
-1. Open **H → My cues · 18+**. Review the gate and enable it for this session if applicable. Choose **Learn** and perform an interaction during the next 15 seconds.
+1. Open **H → My cues**. If you are 18 or older, confirm for this session. Choose **Back** to leave without granting access. Choose **Learn** and perform an interaction during the next 15 seconds.
 2. To select a modded living entity, right-click it before the action. Stay within six blocks for animation detection. The first controller sample establishes a baseline. Nearby sounds can be detected within two blocks and may have other sources.
 3. While learning, press **K** when the current frame and **K mark** appear to record a marker in 50 ms steps within the first two seconds. Learning sends no device command. Press **H** to finish.
-4. Reopen **My cues → Recent**. **C** means a click, **S** a sound and **A** an animation. Enable only the desired rows. Use the delay button to change the first marker. Turn off unrelated defaults while testing.
+4. Reopen **My cues**, confirm again and select **Recent**. **C** means a click, **S** a sound and **A** an animation. Enable only the desired rows. Use the delay button to change the first marker. Turn off unrelated defaults while testing.
 5. Choose **Device → Preview → Play** and repeat the action. With a compatible playback clock, the **frame** indicator follows speed changes and loops. **Timer** uses only the first marker from the observed start. Late markers and interrupted clips may be skipped.
+
+Use the filter button to cycle through **All**, **Recent**, **Enabled**, **Animations**, **Clicks** and **Sounds**. Enter a namespace such as `example:` to narrow any list to one mod. The × beside **Learn** revokes access and stops the current preview.
 
 To use existing rules, follow the [preset guide](../presets/README.md). To inspect a trusted mod archive locally, download the source ZIP, extract it and open `bridge/profile-studio.html` in a recent browser. The editor reads metadata without running the mod. Back up your instance’s `config` folder before installing changes.
 

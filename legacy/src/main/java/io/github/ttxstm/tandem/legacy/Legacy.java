@@ -18,7 +18,7 @@ import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.Display;
 
 /** Forge 1.12.2 writes only a transient cue, never talks to a device. */
-@Mod(modid="tandem_legacy",name="Tandem Haptics Legacy",version="0.4.0",clientSideOnly=true,
+@Mod(modid="tandem_legacy",name="Tandem Haptics Legacy",version="0.4.1",clientSideOnly=true,
      acceptedMinecraftVersions="[1.12.2]",acceptableRemoteVersions="*")
 public final class Legacy {
     private static final Path FILE=Paths.get("config","tandem-session.txt");

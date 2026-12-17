@@ -6,7 +6,7 @@ plugins {
 subprojects {
     apply plugin: 'java'
     group = 'io.github.ttxstm'
-    version = '0.4.0'
+    version = '0.4.1'
     base { archivesName = 'tandem-' + project.name }
     repositories { mavenCentral() }
     java { toolchain.languageVersion = JavaLanguageVersion.of(21) }

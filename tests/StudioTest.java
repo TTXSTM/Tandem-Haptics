@@ -33,6 +33,7 @@ public class StudioTest implements Studio.Canvas {
     void exercise(){
         draw();
         assert text.contains("TANDEM") && text.contains("430 мс");
+        assert text.contains("Мои события") && text.stream().noneMatch(v->v.contains("18+"));
         int w=Math.min(510,width-8),h=Math.min(328,height-8);
         click(w-54,74);
         click(w/2,125);
@@ -55,11 +56,14 @@ public class StudioTest implements Studio.Canvas {
         assert session.library.get("damage").shape()==2;
         click(w-28<330?w-135:w-144,h-18);
         assert session.waveAt!=0 && session.waveShape==2 && session.link==null;
+        session.library.preset="Example Pack";
         click(10+(w-20)*5/8,74);
-        assert !session.personal;
-        session.discover("@sexmod:TestAnimation");
+        assert !session.personal && text.stream().anyMatch(v->v.contains("18+"));
+        assert !text.contains("Example Pack") && text.contains("Назад");
+        session.discover("@example:TestAnimation");
+        assert !session.preview("@example:TestAnimation",session.library.get("@example:TestAnimation"));
         click(w/2,h-56);
-        assert session.personal && text.contains("Sexmod");
+        assert session.personal && text.contains("Все");
         click(w-67,120);
         assert text.contains("Метка");
         int dx=(w-24)/2+15;
@@ -70,12 +74,47 @@ public class StudioTest implements Studio.Canvas {
         int bt=110+b-bh-6;
         int sy=b>=156?top+bh+12:(top+bh+bt-(b<111?22:30))/2-5;
         click(dx+10+tw/4,sy+13);
-        assert session.library.get("@sexmod:TestAnimation").delay()==500;
+        assert session.library.get("@example:TestAnimation").delay()==500;
         click(w-75,98);
         assert ui.closeRequested() && session.learning() && session.link==null;
         ui.removed();
         assert session.learning();
         session.stop();
+    }
+
+    void privateCues(){
+        session.library.preset="Example Pack";
+        session.discover("@one:wave");
+        session.discover("!two:actor");
+        session.discover("two:bell");
+        session.tick(true,false,true,false);
+        text.clear();ui.draw(this,width,height,-1,-1);
+        assert text.contains("My cues") && !text.contains("My cues · 18+");
+        click(315,74);
+        assert !session.personal && !text.contains("Example Pack");
+        assert !text.contains("two:bell") && !text.contains("В игру");
+        // Opening LAN invalidates the previously drawn consent button.
+        session.tick(true,false,false,true);
+        click(255,272);
+        assert !session.personal;
+        click(255,272);
+        assert session.personal && text.contains("Example Pack");
+        assert text.contains("Все") && text.contains("two:bell");
+        for(int i=0;i<5;i++)click(344,98);
+        assert text.contains("Звуки") && text.contains("two:bell");
+        assert !text.contains("one:wave") && !text.contains("two:actor");
+        assert session.preview("two:bell",session.library.get("two:bell"));
+        assert session.waveAt>0;
+        click(485,98);
+        assert !session.personal && session.waveAt==0 && session.lastEvent.isEmpty();
+        assert !text.contains("Example Pack") && !text.contains("two:bell");
+        click(255,272);
+        assert session.personal;
+        session.tick(true,false,false,true);
+        assert !session.personal && !session.preview("two:bell",session.library.get("two:bell"));
+        session.tick(true,false,true,true);
+        assert !session.personal;
+        ui.removed();
     }
 
     // Public method names match the subset used by the optional animation adapter.
@@ -274,6 +313,7 @@ public class StudioTest implements Studio.Canvas {
                 new StudioTest(dir,w,h).exercise();
                 Files.deleteIfExists(dir.resolve("tandem-v2.properties"));
             }
+            new StudioTest(dir,540,358).privateCues();
             transitions(dir);
             outputs(dir);
             delay();

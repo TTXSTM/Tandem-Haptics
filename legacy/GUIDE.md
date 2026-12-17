@@ -1,4 +1,4 @@
-# Tandem Haptics Legacy 0.4.0 for Forge 1.12.2
+# Tandem Haptics Legacy 0.4.1 for Forge 1.12.2
 
 Legacy works in a private single-player world. The client writes event numbers and pulse settings to a local session file under `config`. The Python observer, `legacy_player.py`, reads that file. Tandem reads game events without recording audio, speech, chat or mod network packets.
 
@@ -14,7 +14,7 @@ Use the JAR and observer from the same release. **Start in preview.** Physical o
 
 ## First run in preview
 
-1. Put `tandem-legacy-0.4.0.jar` in the `mods` folder of a separate Forge 1.12.2 instance. Fabric 1.21.4 modules are incompatible with this installation.
+1. Put `tandem-legacy-0.4.1.jar` in the `mods` folder of a separate Forge 1.12.2 instance. Fabric 1.21.4 modules are incompatible with this installation.
 2. Install Python 3.11 or later. Open PowerShell in the `bridge` folder. Set `$cfg` to the actual `config` folder for the instance you will launch. The example uses the standard Minecraft directory.
 
 ```powershell

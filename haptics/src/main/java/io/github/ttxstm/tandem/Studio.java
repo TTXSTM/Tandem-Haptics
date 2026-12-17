@@ -12,8 +12,8 @@ final class Studio {
     }
     static final int PAPER=0xfffaf5ff, GREY=0xffb6adc9, QUIET=0xff948aa9, BG=0xff13111f, CARD=0xff201c30,
         TILE=0xff2e2842, HOT=0xffff94b2, IRIS=0xffbf9eff, WARM=0xffffb095, GREEN=0xff85edcd, INK=0xff261327;
-    private static final String[] TABS_R={"Игра","Моды","Мои · 18+","Устройство"};
-    private static final String[] TABS_E={"Game","Mods","My cues · 18+","Device"};
+    private static final String[] TABS_R={"Игра","Моды","Мои события","Устройство"};
+    private static final String[] TABS_E={"Game","Mods","My cues","Device"};
     private record Zone(int x,int y,int w,int h,Runnable fn) {
         boolean has(double a,double b){return a>=x && a<x+w && b>=y && b<y+h;}
     }
@@ -138,8 +138,9 @@ final class Studio {
         button("×",w-28,6,19,16,false,true,()->closed=true);
         box(10,27,w-20,34,8,0xff271d39);
         int split=(int)(w*.45);
-        boolean recent=clock-s.waveAt>=0 && clock-s.waveAt<s.waveMs+400;
+        boolean recent=s.waveAt!=0 && clock-s.waveAt>=0 && clock-s.waveAt<s.waveMs+400;
         String line=recent?s.lastEvent:tab==3?t("Источник сигнала","Output device"):
+            tab==2 && s.personalAllowed() && !store.preset.isEmpty()?store.preset:
             tab==2?t("Личный профиль","Private profile"):t("Мой отклик","My feedback");
         label(line,19,33,split-19,PAPER);
         label(recent?s.reason: s.mode==0?t("Без устройства","Screen only"):
@@ -155,7 +156,7 @@ final class Studio {
             hit(x,64,tw,21,()->changeTab(k));
         }
         if(tab==3)devices();
-        else if(tab==2 && !(s.personal&&s.solo))privacy();
+        else if(tab==2 && !s.personalAllowed())privacy();
         else events();
         footer();
         if(store.failed)tip(t("Настройки не сохранены","Settings could not be saved"));
@@ -178,18 +179,14 @@ final class Studio {
         box(10,y,w-20,b,8,CARD);
         center(t("18+   ·   Личные события","18+   ·   Private cues"),10,y+6,w-20,16,HOT);
         center(t("Только в своём одиночном мире без LAN.","Private singleplayer only. LAN must be off."),12,y+25,w-24,14,PAPER);
-        center(store.preset.isEmpty()?t("Выбирай отдельные звуки и анимации.","Choose individual sounds and animations."):
-            t("Профиль · ","Preset · ")+store.preset,12,y+39,w-24,14,GREY);
+        center(t("Выбирай звуки, клики и анимации.","Choose sounds, clicks and animations."),12,y+39,w-24,14,GREY);
         if(b>=122)center(t("Включается на один сеанс.","Permission lasts one session."),12,y+55,w-24,14,GREY);
         action(s.solo?t("Мне есть 18 · Разрешить","I am 18+ · Enable"):t("Требуется одиночный мир","Requires a private world"),
-            w/2-92,y+b-34,184,23,IRIS,s.solo,()->{
+            w/2-92,y+b-34,184,23,IRIS,s.solo&&s.valid,()->{
+                if(!s.solo || !s.valid)return;
                 s.personal=true;scroll[2]=0;
-                filter=!store.history.isEmpty()?1:store.catalog.stream().anyMatch(k->store.get(k).on())?2:
-                    store.catalog.stream().anyMatch(Studio::sexmod)?5:0;
+                filter=!store.history.isEmpty()?1:store.catalog.stream().anyMatch(k->store.get(k).on())?2:0;
             });
-    }
-    private static boolean sexmod(String id){
-        return id.startsWith("sexmod:")||id.startsWith("@sexmod:")||id.startsWith("!sexmod:");
     }
     private void events(){
         int top=TOP, left=10, a=(w-24)/2, dx=a+15, dw=w-dx-10;
@@ -198,16 +195,15 @@ final class Studio {
             box(10,top,field,18,5,typing?0xff493559:CARD);
             label(search.isEmpty()&&!typing?t("Поиск по ID","Search IDs"):search+(typing?"_":""),16,top+5,field-12,PAPER);
             hit(10,top,field,18,()->typing=true);
-            String[] modes=s.ru?new String[]{"Все","Недавние","Активные","Анимации","ПКМ","Sexmod"}:new String[]{"All","Recent","Enabled","Animations","Clicks","Sexmod"};
+            String[] modes=s.ru?new String[]{"Все","Недавние","Активные","Анимации","ПКМ","Звуки"}:new String[]{"All","Recent","Enabled","Animations","Clicks","Sounds"};
             button(modes[filter],field+13,top,65,18,filter!=0,true,()->{
                 filter=(filter+1)%modes.length;
-                if(filter==5 && store.catalog.stream().noneMatch(Studio::sexmod))filter=0;
                 scroll[2]=0;
             });
             button(t("Поймать · 15с","Learn · 15s"),field+81,top,90,18,false,true,()->{
                 if(s.learn()){leaving=true;closed=true;}
             });
-            button("×",w-34,top,24,18,false,true,()->{s.personal=false;search="";scroll[2]=0;});
+            button("×",w-34,top,24,18,false,true,()->{s.revokePersonal();search="";scroll[2]=0;noticeUntil=0;});
             top+=21;
         }
         int b=h-top-35;
@@ -274,7 +270,7 @@ final class Studio {
             var from=filter==1?store.history:store.catalog;
             for(String id:from) {
                 if(filter==2&&!store.get(id).on()||filter==3&&!id.startsWith("@"))continue;
-                if(filter==4&&!id.startsWith("!") || filter==5&&!sexmod(id))continue;
+                if(filter==4&&!id.startsWith("!") || filter==5&&(id.startsWith("!")||id.startsWith("@")))continue;
                 if(search.isEmpty()||id.toLowerCase(Locale.ROOT).contains(search.toLowerCase(Locale.ROOT)))out.add(id);
             }
         }
@@ -525,7 +521,11 @@ final class Studio {
 
     private void footer(){
         int y=h-28;
-        boolean testable=tab==3 || (!chosen().isEmpty() && (tab!=2 || s.personal&&s.solo));
+        if(tab==2 && !s.personalAllowed()){
+            button(t("Назад","Back"),w-99,y,89,21,false,true,()->changeTab(0));
+            return;
+        }
+        boolean testable=tab==3 || !chosen().isEmpty();
         boolean ready=s.canOutput();
         int right=w-10,goW=w<350?88:103,testW=w<350?69:82;
         String note=clock<noticeUntil?notice:store.inputError?t("Проверь профиль","Check profile"):

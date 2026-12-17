@@ -1,6 +1,6 @@
-# Building and validating Tandem Haptics 0.4.0
+# Building and validating Tandem Haptics 0.4.1
 
-This is the first public test build. **The Fabric client loaded in Minecraft 1.21.4 alongside Temptation Companions 1.3.** Hardware response, timing against rendered frames and support for every animation remain unverified. The other loaders have had offline checks only.
+This is an alpha build. The Fabric client loaded in a private Minecraft 1.21.4 test world. Hardware response, timing against rendered frames and support for every animation remain unverified. The other loaders have had offline checks only.
 
 ## Build from source
 
@@ -9,7 +9,7 @@ Use JDK 21, a compatible Gradle 8 release, Python 3.11 or later and an internet 
 ```bash
 gradle clean packages
 gradle -p neoforge clean build
-cp neoforge/build/libs/tandem-neoforge-0.4.0.jar build/distributions/
+cp neoforge/build/libs/tandem-neoforge-0.4.1.jar build/distributions/
 python3 -m venv .venv
 .venv/bin/python -m pip install -r bridge/requirements.txt
 .venv/bin/python tests/verify.py --gson /path/to/gson-2.11.0.jar
@@ -27,7 +27,7 @@ On Windows, `javac` 25.0.2 reported `AccessDeniedException` while closing JAR fi
 
 | Component | Evidence for this build |
 | --- | --- |
-| Fabric 1.21.4 | Compiled against Minecraft 1.21.4, Yarn build 8 and Fabric API 0.119.4. TinyRemapper converted names to intermediary mappings. ASM checked bytecode references. A separate game launch confirmed that the client loaded alongside Temptation Companions 1.3. |
+| Fabric 1.21.4 | Compiled against Minecraft 1.21.4, Yarn build 8 and Fabric API 0.119.4. TinyRemapper converted names to intermediary mappings. ASM checked bytecode references. An earlier 0.4.0 game launch confirmed loading alongside Temptation Companions 1.3. No companion mod was loaded for the 0.4.1 screenshots. |
 | Fabric and NeoForge | Local tests covered settings, profile import, menus and output limits. A simulated GeckoLib controller exercised markers, loops and cancellation. |
 | GeckoLib 4 | Static checks covered the three-argument `processCurrentAnimation(DDZ)V` method in 4.8.4 and the overload with an animation state in newer versions. The checks inspected both return sites used by `PlaybackMixin`. In-game timing still needs validation. |
 | Local protocol | WebSocket simulations for v3 and v4 covered single-output selection, movement commands, stopping and disconnection. Each hardware feature still needs a device test. |
