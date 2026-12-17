@@ -16,6 +16,8 @@ The requested level is capped by **Global limit**, which starts at 1/3. To compa
 
 For a repeatable game test, enable **Jump** and disable the three defaults. Click **Play**, jump once, then press **H**. Press **H** again and restore the defaults you want. Click the reset arrow on a selected event to restore its original values.
 
+![A screen-only test pulse and the waveform displayed at the top of the game](screenshots/04-hud.png)
+
 | Control | What it does |
 | --- | --- |
 | **H** | Opens the menu when idle. Ends a running session or learning window. |
@@ -32,6 +34,8 @@ Use the slider for a duration from 150 to 750 ms. Vibration and rotation can use
 A vibration series lasts at most two seconds. A new series may be delayed after a full stop. The direct bridge waits at least 360 ms. The client permits at most six starts and 4.5 seconds of output per ten seconds. Server events are limited to one every five seconds. Server cues, rotation and linear travel stay separate. A 30-minute session limit applies.
 
 ## Connect a device
+
+![Device controls in Preview, showing the default cap, playback modes and supported output types](screenshots/02-device.png)
 
 **Adults only for intimate devices.** Use equipment you own and have permission to operate. Make sure everyone affected agrees. Keep a physical power switch accessible. Verify the stop action before relying on any software control.
 

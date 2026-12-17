@@ -38,6 +38,10 @@ On Windows, `javac` 25.0.2 reported `AccessDeniedException` while closing JAR fi
 
 Upstream dependencies for the optional voice API, Forge, NeoForge and Paper were unavailable in the packaging environment. Local signatures can miss differences in the real APIs. Those helper classes are excluded from the JARs. Rebuild with the upstream dependencies and test each loader before relying on its integrations. Out-of-game menu previews use the same Studio code with a system font. Minecraft supplies its own font and background.
 
+## In-game preview check
+
+The [gallery](docs/screenshots/README.md) was captured with the published Fabric JAR, Minecraft 1.21.4, Fabric Loader 0.20.1 and Fabric API 0.119.4. A temporary client test harness opened the actual settings screen in a separate offline singleplayer world. Minecraft saved the rendered frames at 1920 × 1080. The HUD shows a screen-only test request at level 1/3 for 250 ms. External connections were disabled. No device, content mod or third-party integration was needed. Physical output timing remains unverified.
+
 ## In-game test plan
 
 1. Launch each client separately in a disposable world. Start in Preview, check the fresh defaults and gain XP within a level. Earn an advancement, rejoin and check for duplicate events.

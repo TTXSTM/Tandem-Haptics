@@ -8,9 +8,9 @@
 
 Tandem turns events you choose into short pulses. Make XP a light tap, an advancement a longer rise and damage a sharp hit. An animated waveform lets you compare the three before you connect anything. **Hardware output is off at startup.**
 
-![Tandem showing the game event list, per-event controls and animated waveform](docs/preview.gif)
+![Tandem running in Minecraft Java 1.21.4 with damage selected and the initial three events enabled](docs/screenshots/01-game.png)
 
-*Rendered with the 0.4.0 menu in screen-only mode. The game supplies its own font and background.*
+[In-game screenshots](docs/screenshots/README.md) · [Animated menu demo](docs/preview.gif) · [Release notes](CHANGELOG.md)
 
 ## Try it in a minute
 
