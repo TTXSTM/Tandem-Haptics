@@ -1,0 +1,31 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+group = 'io.github.ttxstm'
+version = '0.4.0'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = '21.1.268'
+    mods {
+        tandem_haptics { sourceSet(sourceSets.main) }
+    }
+    runs {
+        client { client() }
+    }
+}
+
+// Both loaders compile the same settings, UI, safety logic and local device protocol.
+// The Fabric entrypoints, packet handling and mixins must never enter this jar.
+def shared = fileTree('../haptics/src/main/java') {
+    ['EarnedState', 'Feedback', 'LocalLink', 'Protocol', 'Studio', 'Library', 'Motion', 'Session'].each {
+        include "io/github/ttxstm/tandem/${it}.java"
+    }
+}
+tasks.named('compileJava') {
+    options.encoding = 'UTF-8'
+    source shared
+}
+tasks.named('jar') { from '../LICENSE' }

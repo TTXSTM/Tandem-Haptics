@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<title>Tandem · Profile Studio</title>
+<style>
+*{box-sizing:border-box}
+:root{--surface:#191922;--raised:#23232f;--line:#343440;--muted:#aaaaba;--purple:#bca2fe;--salmon:#ffab99;--fg:#f6f5fb;--teal:#89e1c1}
+body{margin:0;color:var(--fg);font:15px/1.5 "Segoe UI",system-ui,sans-serif;background:radial-gradient(ellipse at 86% 20%,#2b1d392c,transparent 58%),#101017;min-height:100vh}
+button,select,input{font:inherit;color:inherit;background:none;border:0}
+button,select,input[type="checkbox"],input[type="range"]{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font-size:14px;font-weight:600;line-height:1.35;transition:background .15s,filter .15s,transform .15s;color:var(--fg)}
+button:disabled,select:disabled{opacity:.42;cursor:default}
+button:not(:disabled):hover{filter:brightness(1.13)}
+button:not(:disabled):active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #d5b9ff;outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,3.2vw,40px);font-weight:640;letter-spacing:-1.35px;line-height:1.16}
+h2{font-size:18px;font-weight:620;letter-spacing:-.4px}
+code,.mono{font:13px/1.4 Consolas,"SFMono-Regular",monospace;overflow-wrap:anywhere}
+code{color:#d7c6ff}
+small,.small{font-size:13px}
+.muted{color:var(--muted)}
+.icon{width:18px;height:18px;display:inline-block;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row{display:flex;align-items:center;gap:12px}
+.spread{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.shell{width:min(1190px,93%);margin:auto}
+header{border-bottom:1px solid #282732}
+header .shell{height:74px}
+.brand{font-size:21px;font-weight:650;letter-spacing:-.6px}
+.mark{width:32px;height:32px;display:block}
+.age{border:1px solid #685164;border-radius:6px;color:#ffbeac;font-size:12px;line-height:1;padding:5px 6px;font-weight:600}
+.local{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}
+.local .icon{color:var(--teal);width:15px}
+.soft,.primary,.help,.ghost{padding:10px 15px;border-radius:11px;min-height:40px}
+.help,.ghost{color:var(--muted);padding:8px}
+.help:hover,.ghost:hover{color:var(--fg);background:var(--raised)}
+.soft{background:var(--raised);border:1px solid #3c3b4a}
+.primary{color:#1a112b;background:var(--purple)}
+.lead{padding:35px 0 25px;align-items:end}
+.lead p{margin-top:7px;color:var(--muted)}
+.panels{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:stretch}
+.pane{background:var(--surface);border:1px solid #302f3c;border-radius:21px;padding:22px;min-width:0;box-shadow:0 12px 30px #08080d33}
+.catalog{display:flex;flex-direction:column;position:relative}
+.catalog.drag:after{content:"Drop a JAR or ZIP here";display:grid;place-items:center;position:absolute;inset:8px;background:#272338f7;border-radius:17px;border:2px dashed var(--purple);color:#e6d9ff;font-size:19px;pointer-events:none}
+#addJar{font-size:13px;padding:7px 12px;min-height:34px}
+.tabs{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:12px;border-bottom:1px solid var(--line)}
+.tab{padding:10px 1px 12px;font-weight:500;position:relative;color:var(--muted)}
+.tab[aria-pressed=true]{color:var(--purple);font-weight:620}
+.tab[aria-pressed=true]:after{content:"";position:absolute;height:2px;background:var(--purple);left:0;right:0;bottom:-1px;border-radius:3px}
+.badge{font-size:12px;color:#c3bcca;background:#2e2e3b;padding:2px 6px;border-radius:5px;line-height:1.25;font-variant-numeric:tabular-nums}
+#subtext{margin-top:10px;min-height:20px;font-size:13px;color:var(--muted)}
+.filters{margin:14px 0 12px;gap:9px}
+.search,select{background:#121219;border:1px solid #33333e;border-radius:10px;height:39px;font-size:13px}
+.search{display:flex;align-items:center;padding:0 11px;color:var(--muted);gap:8px;flex:1;min-width:0}
+.search:focus-within{border-color:var(--purple)}
+.search input{width:100%;min-width:0;outline:none;color:var(--fg)}
+.search input::placeholder{color:#9695a7}
+select{max-width:38%;padding:0 9px}
+.pick{font-size:13px;color:#d4d1e0;cursor:pointer;gap:7px}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--purple);margin:0;flex-shrink:0}
+.counts{padding:0 1px 10px}
+#results{font-size:12px;color:var(--muted)}
+#list{height:290px;overflow:auto;scrollbar-color:#4b485c transparent;scrollbar-width:thin}
+.entry{display:flex;align-items:center;gap:11px;border:1px solid transparent;padding:2px 9px;border-radius:10px}
+.entry+.entry{margin-top:3px}
+.entry:hover{background:#20202b}
+.entry.current{border-color:#695792;background:#2c263e}
+.entry button{flex:1;min-width:0;text-align:left;justify-content:space-between;padding:8px 0}
+.item{min-width:0}
+.item>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .ns{font-size:12px;color:var(--muted);font-weight:400}
+.item .mono{font-size:14px;font-weight:400}
+.entry .spec{font-size:12px;color:#cab6fe;font-variant-numeric:tabular-nums;font-weight:500}
+.entry .icon{width:15px;color:#9897ab}
+#empty{flex:1;min-height:230px;border:1px dashed #504860;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;padding:20px 10px;background:radial-gradient(ellipse at 50% 30%,#8863cb12,transparent 70%)}
+.folders{display:block;width:113px;height:82px;margin-bottom:4px}
+#empty strong{font-size:17px;font-weight:600}
+#empty p{max-width:300px;font-size:13px;color:var(--muted)}
+#empty button{color:var(--purple);padding:4px 12px}
+#page{margin-top:8px}
+#page button{border:1px solid var(--line);border-radius:8px;padding:5px}
+#page span{font-size:12px;color:var(--muted)}
+.catalog-foot{margin-top:auto;padding-top:14px;gap:8px}
+.catalog-foot .ghost{font-size:13px;padding:5px 0;min-height:25px}
+#usage{font-size:12px;color:var(--muted)}
+#status{border:1px solid #4b425f;background:#252033;border-radius:11px;margin:0 0 18px;font-size:14px;color:#e0d1ff;padding:11px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+#status.warn{color:#ffd4bd;background:#332529;border-color:#603d3e}
+#dismiss{padding:0 3px;color:inherit;align-self:start}
+#editTag{border:1px solid #4f435e;color:#d2beff;font-size:12px;padding:3px 9px;border-radius:20px}
+#focusID{color:var(--muted);display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;padding:8px 0 15px}
+.monitor{position:relative;overflow:hidden;border-radius:15px;border:1px solid #403549;background:radial-gradient(ellipse at 24% 58%,#50377054,transparent 57%),radial-gradient(ellipse at 96% 28%,#7a384233,transparent 72%),#12121c;padding:14px 15px 11px}
+.monitor .row{font-size:12px;color:#ddd4ef}
+.monitor .row>span{display:inline-flex;align-items:center;gap:6px}
+.monitor .icon{width:16px}
+#phase{color:var(--salmon);font-variant-numeric:tabular-nums}
+#scope{display:block;width:100%;height:143px;overflow:visible}
+.times{display:flex;justify-content:space-between;color:#aaa1b7;font-size:11px;font-variant-numeric:tabular-nums}
+.controls{margin-top:18px;display:grid;gap:17px}
+.group-label{font-size:14px;font-weight:540}
+#gradeVal{font-size:13px;color:#d1bbff}
+.grade{display:flex;gap:7px;margin-top:9px}
+.grade button{flex:1;gap:7px;background:#24242e;border:1px solid #363640;color:#bbbaca;border-radius:10px;min-height:40px;font-size:13px;font-weight:500;padding:8px 3px}
+.grade button[aria-pressed=true]{background:#352945;border-color:#ac8bed;color:#e2d2ff}
+.bars{display:inline-flex;align-items:end;height:14px;gap:2px}
+.bars i{background:currentColor;width:3px;border-radius:1px}
+.bars i:nth-child(1){height:5px}.bars i:nth-child(2){height:9px}.bars i:nth-child(3){height:13px}
+.num{padding:3px 9px;background:#13121c;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;color:var(--muted);font-size:13px}
+.num input{color:var(--fg);font-size:15px;font-variant-numeric:tabular-nums;width:58px;font-weight:570;text-align:right}
+input[type=range]{--pos:31.67%;width:100%;height:6px;appearance:none;background:linear-gradient(to right,#af8ef8,#fc9a9c var(--pos),#373645 var(--pos));border-radius:9px;margin:16px 0 7px;display:block}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border-radius:100%;background:#ffe5de;box-shadow:0 0 0 4px #ff9a9428}
+input[type=range]::-moz-range-thumb{border:0;width:17px;height:17px;border-radius:100%;background:#ffe5de;box-shadow:0 0 0 4px #ff9a9428}
+.range-labels{font-size:12px;color:var(--muted)}
+#ticks,#onset{font-variant-numeric:tabular-nums;color:#dac4ff;font-size:12px}
+.timing {margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.timing .row{flex-wrap:wrap;gap:6px}
+.timing .grade button{min-height:32px;padding:4px 3px}
+.timing .hint{line-height:1.55;text-align:left}
+#play{width:100%;min-height:46px;color:#271c30;background:linear-gradient(105deg,#c7a6ff,#ffb0ac);font-size:15px}
+.hint{margin-top:10px;text-align:center;font-size:12px;color:var(--muted)}
+footer{display:flex;align-items:start;gap:11px;color:var(--muted);font-size:13px;padding:22px 4px 28px}
+footer .icon{color:var(--purple);margin-top:1px}
+dialog{background:var(--surface);border:1px solid #514860;border-radius:18px;max-width:min(550px,94%);padding:24px;color:var(--fg);box-shadow:0 24px 80px #0009}
+dialog::backdrop{background:#080811c4;backdrop-filter:blur(4px)}
+dialog p,dialog li{font-size:14px;line-height:1.6;color:#cac7d5;margin:12px 0}
+dialog ol{padding-left:22px}
+dialog input{width:100%;padding:12px 10px;border:1px solid #4d465b;border-radius:10px;margin-bottom:10px;background:#12121a}
+dialog .actions{margin-top:15px;justify-content:flex-end}
+#manualError{color:var(--salmon);overflow-wrap:anywhere}
+#legacyNotes{margin-top:7px;line-height:1.55}
+#legacyFile{font-size:12px;color:var(--salmon)}
+#removeRule{font-size:12px;color:var(--salmon);min-height:26px;padding:4px 0}
+@media(max-width:500px){.tabs{gap:0 10px}.tab{font-size:12px;gap:4px}.badge{padding:2px 3px}}
+@media(min-width:1050px) and (max-height:840px){header .shell{height:58px}.lead{padding:20px 0 17px}h1{font-size:32px}.pane{padding:18px}#scope{height:112px}.controls{gap:13px;margin-top:12px}#list{height:240px}#empty{min-height:200px}footer{padding-top:16px}}
+@media(max-width:980px){.shell{width:min(94%,900px)}.panels{gap:12px;grid-template-columns:1.05fr 1fr}.pane{padding:16px}.lead{flex-wrap:wrap;align-items:start;gap:18px}.grade button{font-size:12px}.lead p{font-size:14px}}
+@media(max-width:760px){.shell{width:94%}header .shell{height:62px}.local{display:none}.panels{grid-template-columns:1fr}.lead{padding:20px 0}.lead>.row{width:100%;gap:8px}.lead button{flex:1;padding:10px 5px;font-size:13px}.brand{font-size:18px}.grade .bars{display:none}#list{height:244px}.pane{padding:16px}#scope{height:120px}.catalog-foot{flex-wrap:wrap}#empty{min-height:185px}.folders{height:55px}#addJar{padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3v.1"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M7 9l5-5 5 5m-5-5v11"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M7 10l5 5 5-5m-5 5V4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-15v10m5-7v4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.5q0-2 2-1l12 7.5q1 1 0 2L8 20.5q-2 1-2-1z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m0-10v.1"/></symbol>
+</defs></svg>
+<header><div class="shell row spread">
+  <div class="brand row"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><defs><linearGradient id="l1" x2="1" y2="1"><stop stop-color="#c5a6ff"/><stop offset="1" stop-color="#ffada6"/></linearGradient></defs><rect x="0" y="0" width="36" height="36" rx="12" fill="url(#l1)"/><path d="M6 18h5l3-10 5 20 4-16 2 6h5" fill="none" stroke="#1b1628" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/></svg>Tandem<span class="age">18+</span></div>
+  <div class="row"><span class="local"><svg class="icon"><use href="#i-lock"/></svg>Files stay on your computer</span><button class="help" id="showHelp"><svg class="icon"><use href="#i-help"/></svg>How it works</button></div>
+</div></header>
+<main class="shell">
+<div class="row spread lead">
+  <div><h1>Profile Studio</h1><p>Choose mod events and customize the feedback for each one.</p></div>
+  <div class="row"><button id="import" class="soft"><svg class="icon"><use href="#i-upload"/></svg>Import TXT</button><button id="save" class="primary" disabled><svg class="icon"><use href="#i-download"/></svg><span id="saveLabel">Download profile</span><span id="saveCount">· 0</span></button></div>
+</div>
+<input hidden id="files" type="file" accept=".jar,.zip" multiple>
+<input hidden id="profile" type="file" accept=".txt">
+<div id="status" hidden class="row spread" role="status"><span id="notice"></span><button id="dismiss" aria-label="Dismiss"><svg class="icon"><use href="#i-close"/></svg></button></div>
+<div class="panels">
+<section class="pane catalog" id="catalog" aria-label="Events">
+  <div class="row spread wrap"><h2 id="catalogTitle">Mod events</h2><button class="soft" id="addJar"><svg class="icon"><use href="#i-plus"/></svg>Add JAR</button><code hidden id="legacyFile">tandem-legacy.txt</code></div>
+  <div class="tabs"><button class="tab" id="sound" aria-pressed="true">Sounds <span id="nSound" class="badge">0</span></button><button class="tab" id="anim" aria-pressed="false">Animations <span id="nAnim" class="badge">0</span></button><button class="tab" id="legacy" aria-pressed="false">Forge 1.12.2</button></div>
+  <p id="subtext"></p>
+  <p id="legacyNotes" class="small muted" hidden>With the session off, press <code>F8</code> to listen for events for 15 seconds. Hold <code>G</code> and <code>right-click</code> an entity within four blocks. Enter the ID shown in the game and check the box next to it. The event tracks your click even if a dialog never opens.</p>
+  <div class="row filters"><label class="search"><svg class="icon"><use href="#i-search"/></svg><input id="query" type="search" aria-label="Search event IDs" placeholder="Search event IDs" autocomplete="off"></label><select aria-label="Filter by mod" id="mod"><option value="">All mods</option></select></div>
+  <div class="row spread counts"><label class="row pick"><input type="checkbox" id="selectedOnly">Selected only</label><span id="results"></span></div>
+  <div id="empty">
+    <svg class="folders" viewBox="0 0 134 99" aria-hidden="true"><defs><linearGradient id="folder" x2=".95" y2=".9"><stop stop-color="#50406d"/><stop offset="1" stop-color="#2d263c"/></linearGradient></defs>
+      <path d="M20 73V25q0-7 7-7h27l9 9h43q7 0 7 7v39z" fill="#352b4c" stroke="#846abc"/>
+      <g transform="rotate(10 75 40)"><rect x="51" y="10" width="52" height="66" rx="7" stroke="#b09bdf" fill="#514969"/><path d="M62 21h29M62 28h20" stroke="#c6b7ed" stroke-linecap="round" stroke-width="2"/></g>
+      <path d="M13 44q-1-7 7-7h93q8 0 7 7l-6 35q-1 7-8 7H26q-7 0-8-7z" fill="url(#folder)" stroke="#ae90eb" stroke-width="1.5"/>
+      <path d="M50 58v7m8-14v20m8-24v28m8-20v12m8-9v7" stroke="url(#l1)" stroke-linecap="round" stroke-width="3"/><path d="M10 19v-8m-4 4h8m109 10V13m-6 6h12" stroke="#c6abff" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <strong id="emptyTitle">Drop a JAR or ZIP here</strong><p id="emptyDesc">Add one or more mods. The editor never runs code from your archives.</p>
+    <button id="choose">Choose files</button>
+  </div>
+  <div id="list" aria-label="Event list" hidden></div>
+  <div id="page" class="row spread" hidden><button aria-label="Previous page" id="prev"><svg class="icon"><use href="#i-left"/></svg></button><span id="pageText"></span><button aria-label="Next page" id="next"><svg class="icon"><use href="#i-right"/></svg></button></div>
+  <div class="row spread catalog-foot wrap"><button id="manual" class="ghost"><svg class="icon"><use href="#i-plus"/></svg><span id="manualLabel">Enter ID manually</span></button><span id="usage"></span></div>
+  <button id="removeRule" class="ghost" hidden>Remove selected rule</button>
+</section>
+<section class="pane edit" aria-label="Pulse settings">
+  <div class="row spread"><h2>Pulse shape</h2><span id="editTag">Sample</span></div>
+  <span class="mono" id="focusID" title="">Test pulse</span>
+  <div class="monitor">
+    <div class="row spread"><span><svg class="icon"><use href="#i-wave"/></svg>Preview</span><span id="phase">340 ms</span></div>
+    <svg id="scope" viewBox="0 0 504 152" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="signal"><stop stop-color="#a88fff"/><stop offset=".54" stop-color="#e7a5de"/><stop offset="1" stop-color="#ffac94"/></linearGradient><clipPath id="window"><rect id="trail" x="0" y="0" width="0" height="152"/></clipPath></defs>
+      <path d="M1 12v128M168 12v128M336 12v128M503 12v128M0 43h504M0 76h504M0 109h504" stroke="#c7b1ea" stroke-opacity=".14" stroke-dasharray="3 5" fill="none"/>
+      <path id="quiet" stroke="#70657e" stroke-opacity=".68" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <path id="trace" stroke="url(#signal)" stroke-width="3.3" stroke-linecap="round" fill="none"/>
+      <use href="#trace" id="light" stroke="#fff" clip-path="url(#window)" opacity=".8" style="filter:brightness(1.8)"/>
+      <g id="cursor"><path d="M0 8v136" stroke="#ffbfaa" opacity=".8"/><circle cy="76" r="4" fill="#ffe2cf"/></g>
+    </svg>
+    <div class="times"><span>0</span><span>250</span><span>500</span><span>750 ms</span></div>
+  </div>
+  <div class="controls">
+    <div><div class="row spread"><span class="group-label">Strength</span><span id="gradeVal">1 of 3</span></div>
+      <div class="grade" role="group" aria-label="Strength">
+        <button data-grade="1" aria-pressed="true"><span class="bars"><i></i></span>Low</button>
+        <button data-grade="2" aria-pressed="false"><span class="bars"><i></i><i></i></span>Medium</button>
+        <button data-grade="3" aria-pressed="false"><span class="bars"><i></i><i></i><i></i></span>High</button>
+      </div>
+    </div>
+    <div><div class="row spread"><label class="group-label" for="duration">Duration</label><label class="num"><input id="number" aria-label="Exact duration in milliseconds" type="number" min="150" max="750" step="1" value="340">ms</label></div>
+      <input id="duration" type="range" min="150" max="750" value="340" step="1"><div class="row spread range-labels"><span>150 ms</span><span>750 ms</span></div>
+    </div>
+    <div id="delayControl" hidden>
+      <div class="row spread"><label class="group-label" for="delay">Animation marker</label><label class="num"><input id="delayNumber" aria-label="Marker time in milliseconds" type="number" min="0" max="2000" step="1" value="0">ms</label></div>
+      <input id="delay" type="range" min="0" max="2000" value="0" step="1">
+      <div class="row spread range-labels"><span>Immediate</span><span id="ticks">0 ticks</span><span>2,000 ms</span></div>
+      <div class="timing">
+        <div class="row spread"><span class="group-label">Preview speed</span><span id="onset">Starts now</span></div>
+        <div class="grade" role="group" aria-label="Animation preview speed">
+          <button id="slow" aria-pressed="false">0.5×</button>
+          <button id="normal" aria-pressed="true">1×</button>
+          <button id="fast" aria-pressed="false">2×</button>
+        </div>
+        <p class="hint">On compatible GeckoLib controllers, the marker follows playback speed and loops. If the playback position is unavailable, a timer fires once. Preview speed stays out of the saved profile.</p>
+      </div>
+    </div>
+    <div><button id="play" class="primary"><svg class="icon"><use href="#i-play"/></svg>Preview pulse</button><p class="hint">Visual preview only. No device connection.</p></div>
+  </div>
+</section>
+</div>
+<footer><svg class="icon"><use href="#i-info"/></svg><p id="standardFoot">Only checked events are included. Save the file as <code>config/tandem-sounds.txt</code> in your game instance and restart Minecraft. Unsaved changes last until you close this tab.</p><p id="legacyFoot" hidden>Save <code>config/tandem-legacy.txt</code> in your game instance. Disabled events are saved as <code>off</code>. Restart the observer and press F9 in a private singleplayer world. Download the sound and animation profile separately from either of the other tabs.</p></footer>
+</main>
+<dialog id="guide"><div class="row spread"><h2>Create a profile</h2><button class="ghost" data-close="guide" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+<ol>
+  <li>Add local JAR or ZIP files. Inside each mod folder under <code>assets</code>, the editor looks for <code>sounds.json</code> and animation files in <code>animations/</code> or <code>geckolib/animations/</code>, including subfolders. The editor never runs mod code. You can also import an existing TXT profile.</li>
+  <li>Click an event name, set its strength and duration, then check the box next to its ID. One profile can include several mods. Wave height shows your chosen strength. Actual output depends on the motor and the in-game limit.</li>
+  <li>Download the profile. Back up the current file, then copy your download to <code>config/tandem-sounds.txt</code> in your game instance. Restart Minecraft and enable the categories you want in the game.</li>
+</ol>
+<p><strong>Forge 1.12.2</strong> · A separate file named <code>tandem-legacy.txt</code> controls damage, XP gain, advancements, two presses of Left Shift within 550 ms and entity clicks. Use the exact ID from your game. When you import a profile, the editor labels rules that apply to every entity in a mod. An exact ID takes priority, even if its value is <code>off</code>.</p>
+<p><strong>File format</strong> · <code>example:step 2 340</code> for a sound or <code>@example:animation.Wave 1 250</code> for an animation. Set strength to 1–3 and duration to 150–750 ms. Older entries containing only an ID default to strength 1 and 340 ms.</p>
+<p>For animation IDs starting with <code>@</code>, the fourth field sets the marker from 0 to 2,000 ms. For example, <code>@example:ArmWave 2 340 500</code> places the marker at tick 10. Playback reaches it after 250 ms at 2× speed or one second at 0.5×. The pulse lasts 340 ms in both cases. Omit the fourth field to trigger at the start.</p>
+<p>When GeckoLib reports playback position, a marker can fire on each detected loop, subject to the delay between pulses. Otherwise, a timer runs once from the detected animation change. Switching clips before the marker cancels the pending pulse. This preview simulates timing and the waveform without connecting to a game or device.</p>
+<p>Several actions can share a sound. GeckoLib animation support is experimental and requires a compatible version in private singleplayer. In Legacy, hold G for the selected sound. Animations also require you to right-click the target. An ID in an archive does not guarantee that the mod can detect the event in the game. Adult profiles are for users aged 18 or over.</p>
+<p class="muted">Add up to 12 archives at once. Each archive can contain up to 1,200 relevant JSON files totaling 48 MiB. The limit is 30 MiB per animation file, 12 MiB per sound list and 32 MiB for all sound lists combined. Supported ZIP methods are Store and Deflate. Encryption and ZIP64 are unsupported. Deflate requires a modern browser with DecompressionStream.</p>
+</dialog>
+<dialog id="entry"><h2>Add event</h2><form id="manualForm"><p id="manualHelp"></p><input id="manualID" autocomplete="off" placeholder="example:chime" maxlength="282" required aria-label="Event ID"><div id="manualError" role="alert"></div><div class="row actions"><button type="button" class="soft" data-close="entry">Cancel</button><button type="submit" class="primary">Add</button></div></form></dialog>
+<dialog id="confirm"><h2>Import profile?</h2><p id="summary"></p><p id="mergeHelp"></p><div class="row actions"><button class="soft" data-close="confirm">Cancel</button><button class="primary" id="merge">Import</button></div></dialog>
+<script>
+'use strict';
+const BYTE_LIMIT=32767, MAX_EVENTS=25000, MAX_FILES=12, MAX_INPUT=512*1024*1024;
+const strictText=new TextDecoder('utf-8',{fatal:true});
+const fail=msg=>{throw new Error(msg)};
+const check=(condition,msg='Invalid or damaged archive')=>{if(!condition)fail(msg)};
+const validID=id=>/^@?[a-z0-9._-]{1,100}:[a-z0-9_./-]{1,180}$/.test(id)&&!/^@?minecraft:/.test(id) ||
+  /^@(?!minecraft:)[a-z0-9._-]{1,100}:[A-Za-z0-9_./-]{1,180}$/.test(id);
+function parseProfile(bytes){
+  check(bytes.byteLength<=BYTE_LIMIT,'Profile exceeds 32,767 bytes. Remove some events before importing.');
+  const rows=strictText.decode(bytes).split(/\r\n?|\n/);
+  const items=new Map();
+  let duplicates=0;
+  rows.forEach((line,i)=>{
+    const text=line.trim();
+    if(!text||text.startsWith('#'))return;
+    const cols=text.split(/\s+/),id=cols[0],number='Line '+(i+1)+'. ';
+    check(validID(id),number+'Enter a mod ID such as example:step or @example:wave.');
+    check(cols.length===1||cols.length===3||cols.length===4,number+'Enter just an ID, or an ID followed by strength, duration and an optional animation marker.');
+    if(cols.length>=3) check(/^[123]$/.test(cols[1])&&/^\d{3}$/.test(cols[2])&&+cols[2]>=150&&+cols[2]<=750,
+      number+'Use strength 1–3 and a whole number of milliseconds from 150 to 750.');
+    if(cols.length===4){
+      check(id.startsWith('@'),number+'Only animation IDs starting with @ can have a marker.');
+      check(/^\d{1,4}$/.test(cols[3])&&+cols[3]<=2000,number+'Enter a whole number from 0 to 2,000 ms for the marker.');
+    }
+    if(items.has(id))duplicates++;
+    items.set(id,{id,grade:+cols[1]||1,ms:+cols[2]||340,delay:+cols[3]||0,on:true});
+  });
+  check(items.size>0,'This file contains no events.');
+  return {items,duplicates};
+}
+const delaySuffix=e=>e.id.startsWith('@')&&e.delay?' '+e.delay:'';
+function serialize(events){
+  return Array.from(events.values()).filter(e=>e.on).map(e=>[e.id,e.grade,e.ms].join(' ')+delaySuffix(e)+'\n').sort().join('');
+}
+// Forge has its own file. Explicit "off" overrides both defaults and namespace rules.
+function legacyDefaults(){
+  return new Map([
+    ['damage','Damage',2,380,true],['xp','XP gain',1,220,true],
+    ['advancement','Advancement',2,500,true],['double_shift','Double-tap Left Shift',1,180,false]
+  ].map(([id,title,grade,ms,on])=>[id,{id,title,grade,ms,on}]));
+}
+const wideRule=id=>/^interact:[^:]+$/.test(id);
+function interaction(id){
+  return {id,title:id.slice(9),grade:1,ms:240,on:false};
+}
+function serializeLegacy(items){
+  return [...items.values()].map(e=>e.id+' '+(e.on?e.grade+' '+e.ms:'off')+'\n').join('');
+}
+function parseLegacy(bytes){
+  check(bytes.byteLength<=BYTE_LIMIT,'Profile exceeds 32,767 bytes.');
+  const items=legacyDefaults(),seen=new Set();
+  let duplicates=0;
+  strictText.decode(bytes).split(/\r\n?|\n/).forEach((raw,i)=>{
+    const line=raw.split('#',1)[0].trim();
+    if(!line)return;
+    const fields=line.split(/\s+/),id=fields[0],prefix='Line '+(i+1)+'. ';
+    check(items.has(id)||/^interact:(?!minecraft(?:$|:))[a-z0-9_.-]+(?::[a-z0-9_./-]+)?$/.test(id),
+      prefix+'Unknown Forge event. Use the Sounds or Animations tab for those events.');
+    const e=items.get(id)||interaction(id);
+    if(fields.length===2&&fields[1]==='off')e.on=false;
+    else {
+      check(fields.length===3&&/^[123]$/.test(fields[1])&&/^\d{3}$/.test(fields[2])&&+fields[2]>=150&&+fields[2]<=750,
+        prefix+'Enter off or a strength of 1–3 and a duration of 150–750 ms.');
+      e.on=true;e.grade=+fields[1];e.ms=+fields[2];
+    }
+    if(seen.has(id))duplicates++;
+    seen.add(id);items.set(id,e);
+  });
+  check(seen.size,'This file contains no events.');
+  return {items,duplicates};
+}
+const crcTable=Uint32Array.from({length:256},(_,i)=>{
+  let n=i;for(let j=0;j<8;j++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0;
+});
+function checksum(bytes){
+  let x=0xffffffff;
+  for(let i=0;i<bytes.length;i++)x=crcTable[(x^bytes[i])&255]^(x>>>8);
+  return (x^0xffffffff)>>>0;
+}
+async function view(file,pos,n){
+  check(pos>=0&&n>=0&&pos+n<=file.size);
+  const bytes=await file.slice(pos,pos+n).arrayBuffer();
+  check(bytes.byteLength===n);
+  const dv=new DataView(bytes);
+  return {u16:i=>dv.getUint16(i,true),u32:i=>dv.getUint32(i,true),
+    ascii:(i,l)=>new TextDecoder().decode(new Uint8Array(bytes,i,l))};
+}
+async function unpack(file,e,limit){
+  const local=await view(file,e.offset,30);
+  check(local.u32(0)===0x04034b50&&local.u16(8)===e.method&&!(local.u16(6)&1),'Cannot read ZIP entry');
+  const start=e.offset+30+local.u16(26)+local.u16(28);
+  check(start+e.packed<=limit&&local.u16(26)===e.name.length);
+  check((await view(file,e.offset+30,e.name.length)).ascii(0,e.name.length)===e.name);
+  const blob=file.slice(start,start+e.packed);
+  let stream=blob.stream();
+  if(e.method===8){
+    let decoder;
+    try{decoder=new DecompressionStream('deflate-raw')}
+    catch{fail('Open the editor in a current version of Edge or Chrome.') }
+    stream=stream.pipeThrough(decoder);
+  }
+  const bytes=new Uint8Array(e.size),reader=stream.getReader();
+  let at=0;
+  try {
+    while(true){
+      const {value,done}=await reader.read();
+      if(done)break;
+      check(at+value.byteLength<=bytes.byteLength,'Invalid JSON file size');
+      bytes.set(value,at); at+=value.byteLength;
+    }
+  }finally{await reader.cancel().catch(()=>{});}
+  check(at===bytes.length&&checksum(bytes)===e.crc,'JSON checksum mismatch');
+  return bytes;
+}
+async function readArchive(file){
+  check(file.size>=22&&file.size<=MAX_INPUT,'Choose a JAR or ZIP file up to 512 MiB.');
+  const size=Math.min(file.size,65557),tail=await view(file,file.size-size,size);
+  let end=size-22;
+  while(end>=0&&(tail.u32(end)!==0x06054b50||end+22+tail.u16(end+20)!==size))end--;
+  check(end>=0,'ZIP directory not found.');
+  const count=tail.u16(end+10),len=tail.u32(end+12),pos=tail.u32(end+16);
+  check(!tail.u16(end+4)&&!tail.u16(end+6)&&tail.u16(end+8)===count&&count<65535&&len!==0xffffffff&&pos!==0xffffffff,
+    'ZIP64 and split archives are unsupported.');
+  check(count<=50000&&len<=16*1024*1024&&pos+len<=file.size-size+end,'ZIP directory exceeds the allowed size or entry count.');
+  const cd=await view(file,pos,len);
+  const matches=[];
+  const MiB=1024*1024;
+  let at=0,total=0,totalPacked=0,soundBytes=0,soundPacked=0;
+  for(let i=0;i<count;i++){
+    check(at+46<=len&&cd.u32(at)===0x02014b50);
+    const n=cd.u16(at+28),next=at+46+n+cd.u16(at+30)+cd.u16(at+32);
+    check(next<=len);
+    const name=cd.ascii(at+46,n);
+    const match=/^assets\/([a-z0-9_.-]{1,100})\/(sounds\.json|(?:geckolib\/)?animations\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_.-]+\.json)$/.exec(name);
+    if(match&&match[1]!=='minecraft'){
+      const e={name,ns:match[1],anim:match[2]!=='sounds.json',method:cd.u16(at+10),crc:cd.u32(at+16),
+        packed:cd.u32(at+20),size:cd.u32(at+24),offset:cd.u32(at+42)};
+      check(!(cd.u16(at+8)&1)&&[0,8].includes(e.method),'Only unencrypted Store and Deflate entries are supported.');
+      total+=e.size;totalPacked+=e.packed;
+      if(e.anim){
+        check(e.size<=30*MiB,'Animation JSON exceeds 30 MiB.');
+      }else{
+        soundBytes+=e.size;soundPacked+=e.packed;
+        check(e.size<=12*MiB&&soundBytes<=32*MiB&&soundPacked<=32*MiB,
+          'Sound lists exceed the archive limit of 12 MiB per file or 32 MiB in total.');
+      }
+      check(matches.length<1200&&total<=48*MiB&&totalPacked<=48*MiB,
+        'Archive exceeds the JSON limit of 1,200 files or 48 MiB in total.');
+      matches.push(e);
+    }
+    at=next;
+  }
+  const ids=new Set();
+  let skipped=0;
+  for(const entry of matches){
+    const data=await unpack(file,entry,pos);
+    let obj;
+    try{obj=JSON.parse(strictText.decode(data))}
+    catch{skipped++;continue}
+    const events=entry.anim?obj?.animations:obj;
+    if(!events||typeof events!=='object'||Array.isArray(events)){skipped++;continue}
+    for(const key of Object.keys(events)){
+      if(key.length>180){skipped++;continue}
+      const id=(entry.anim?'@':'')+entry.ns+':'+key;
+      if(!validID(id)){skipped++;continue}
+      ids.add(id);
+      check(ids.size<=MAX_EVENTS,'Too many events in this archive.');
+    }
+  }
+  return {ids,skipped};
+}
+const $=id=>document.getElementById(id);
+const events=new Map(),sample={id:'',grade:1,ms:340,on:false};
+const limit=48;
+let current=sample,animation=false,page=0,filtered=[],pending=null,busy=false,legacy=false,forge=legacyDefaults();
+const ns=id=>id.slice(id.startsWith('@')?1:0,id.indexOf(':'));
+function status(msg,warn=false){
+  $('notice').textContent=msg;
+  $('status').classList.toggle('warn',warn);
+  $('status').hidden=!msg;
+}
+$('dismiss').onclick=()=>status('');
+$('showHelp').onclick=()=>$('guide').showModal();
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+function refreshExport(){
+  let count=0,bytes=0;
+  if(legacy){
+    bytes=serializeLegacy(forge).length;
+    forge.forEach(e=>{if(e.on)count++});
+  }else events.forEach(e=>{if(e.on){count++;bytes+=e.id.length+7+delaySuffix(e).length}});
+  $('save').disabled=(!count&&!legacy)||bytes>BYTE_LIMIT||busy;
+  $('saveLabel').textContent=legacy?'Download Legacy':'Download profile';
+  $('saveCount').textContent='· '+count;
+  $('usage').textContent=bytes>BYTE_LIMIT?'Over 32,767 bytes. Remove some events.':count||legacy?'Selected · '+count+' · '+bytes.toLocaleString('en')+' B':'No events selected';
+  $('usage').style.color=bytes>BYTE_LIMIT?'var(--salmon)':'';
+}
+function options(){
+  const mods=new Set();let s=0,a=0;
+  for(const id of events.keys()){
+    id.startsWith('@')?a++:s++;mods.add(ns(id));
+  }
+  $('nSound').textContent=s;$('nAnim').textContent=a;
+  const old=$('mod').value;
+  $('mod').replaceChildren(new Option('All mods',''));
+  for(const m of [...mods].sort())$('mod').add(new Option(m,m));
+  $('mod').value=mods.has(old)?old:'';
+}
+function row(e){
+  const root=document.createElement('div'),tick=document.createElement('input'),b=document.createElement('button');
+  root.className='entry'+(current===e?' current':'');
+  tick.type='checkbox';tick.checked=e.on;
+  tick.setAttribute('aria-label','Enable '+e.id);
+  b.title=e.id;b.setAttribute('aria-label','Edit '+e.id);
+  b.innerHTML='<span class="item"><span class="mono"></span><span class="ns"></span></span><span class="spec"></span><svg class="icon"><use href="#i-right"/></svg>';
+  b.querySelector('.mono').textContent=e.title||e.id.slice(e.id.indexOf(':')+1);
+  b.querySelector('.ns').textContent=!legacy?ns(e.id):wideRule(e.id)?'All entities in this mod':e.id.startsWith('interact:')?'Right-click · exact ID':e.id;
+  const spec=b.querySelector('.spec');
+  const paint=()=>spec.textContent=e.grade+'/3 · '+e.ms+' ms'+(e.delay?' · +'+e.delay+' ms':'');
+  root.paint=paint;paint();
+  const focus=()=>{
+    current=e;
+    $('list').querySelector('.entry.current')?.classList.remove('current');
+    root.classList.add('current');
+    renderEdit();
+  };
+  tick.onchange=()=>{
+    e.on=tick.checked;focus();
+    if($('selectedOnly').checked&&!tick.checked)filter(false,true);
+    refreshExport();
+  };
+  b.onclick=()=>{focus();if(matchMedia('(max-width:760px)').matches)$('focusID').scrollIntoView({block:'center'})};
+  root.append(tick,b);return root;
+}
+function renderList(keep=false){
+  const n=filtered.length,pages=Math.ceil(n/limit);
+  page=Math.max(0,Math.min(page,pages-1));
+  $('list').hidden=!n;$('empty').hidden=!!n;$('page').hidden=pages<=1;
+  $('results').textContent='Matches · '+n;
+  const y=$('list').scrollTop;
+  $('list').replaceChildren(...filtered.slice(page*limit,(page+1)*limit).map(row));
+  $('list').scrollTop=keep?y:0;
+  $('pageText').textContent=(page+1)+' / '+pages;
+  $('prev').disabled=!page;$('next').disabled=page+1>=pages;
+  const active=$('query').value.trim()||$('mod').value||$('selectedOnly').checked;
+  $('emptyTitle').textContent=active?'No matches':events.size?'No events yet':'Drop a JAR or ZIP here';
+  $('emptyDesc').textContent=active?'Change the filters or check another tab.':events.size?'Add an archive containing these events or enter an ID manually.':'Add one or more mods. The editor never runs code from your archives.';
+  $('choose').textContent=active?'Reset filters':'Choose files';
+  $('choose').onclick=()=>active?reset():$('files').click();
+}
+function filter(rewind=true,keep=false){
+  if(rewind)page=0;
+  const text=$('query').value.toLowerCase().trim(),mod=$('mod').value,on=$('selectedOnly').checked;
+  if(legacy)filtered=[...forge.values()].filter(e=>(!on||e.on)&&(e.id.includes(text)||e.title.toLowerCase().includes(text)));
+  else {
+    filtered=[...events.values()].filter(e=>e.id.startsWith('@')===animation&&(!on||e.on)&&(!mod||ns(e.id)===mod)&&e.id.toLowerCase().includes(text));
+    filtered.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+  }
+  if(!filtered.includes(current)) current=filtered[0]||sample;
+  renderList(keep);renderEdit();
+}
+function reset(){
+  $('query').value='';$('selectedOnly').checked=false;$('mod').value='';filter();
+}
+function tab(anim,focusID=''){
+  legacy=anim==='legacy';animation=anim===true;
+  $('sound').setAttribute('aria-pressed',String(!animation&&!legacy));$('anim').setAttribute('aria-pressed',String(animation));
+  $('legacy').setAttribute('aria-pressed',String(legacy));
+  $('legacyNotes').hidden=$('legacyFoot').hidden=$('legacyFile').hidden=!legacy;
+  $('addJar').hidden=$('standardFoot').hidden=$('mod').hidden=legacy;
+  $('manualLabel').textContent=legacy?'Add entity':'Enter ID manually';
+  $('catalogTitle').textContent=legacy?'Forge events':'Mod events';
+  $('subtext').textContent=legacy?'Damage, XP gain and advancements are on by default.':animation?'GeckoLib · Experimental support in private singleplayer.':'Different actions can share the same sound.';
+  current=(legacy?forge:events).get(focusID)||sample;
+  refreshExport();
+  reset();
+  if(focusID&&current!==sample){
+    page=Math.floor(filtered.indexOf(current)/limit);
+    renderList();
+    $('list').querySelector('.entry.current')?.scrollIntoView({block:'nearest'});
+  }
+}
+$('prev').onclick=()=>{page--;renderList()};
+$('next').onclick=()=>{page++;renderList()};
+$('sound').onclick=()=>tab(false);$('anim').onclick=()=>tab(true);
+$('legacy').onclick=()=>tab('legacy');
+$('removeRule').onclick=()=>{
+  if(!legacy||!current.id.startsWith('interact:'))return;
+  const wildcard=forge.get('interact:'+current.title.split(':')[0]);
+  if(wildcard?.on&&wildcard!==current&&!window.confirm('Remove this exception? The rule for all entities in the mod will apply to this entity.'))return;
+  forge.delete(current.id);filter(false,true);refreshExport();
+};
+$('query').oninput=$('mod').onchange=$('selectedOnly').onchange=()=>filter();
+let frame=0;
+function cursor(pos){
+  $('cursor').setAttribute('transform','translate('+pos+' 0)');
+  $('trail').setAttribute('width',pos);
+}
+function wave(){
+  cancelAnimationFrame(frame);
+  const stop=current.ms*504/750;
+  let points='',quiet='';
+  for(let x=2;x<504;x+=5){
+    const t=x/stop;
+    const h=t<=1?2+(19+current.grade*15)*Math.sin(Math.PI*t)**.6*(.68+.21*Math.sin(t*18.84)+.11*Math.sin(t*62)):.7;
+    const d='M'+x+' '+(76-h).toFixed(2)+'V'+(76+h).toFixed(2);
+    if(t<=1)points+=d;else quiet+=d;
+  }
+  $('trace').setAttribute('d',points);$('quiet').setAttribute('d',quiet);
+  cursor(stop);$('trail').setAttribute('width','0');
+  $('phase').textContent=current.ms+' ms';
+}
+let previewSpeed=1;
+const speeds={slow:.5,normal:1,fast:2};
+const markerTime=()=>current.id.startsWith('@')?(current.delay||0)/previewSpeed:0;
+const tickUnit=new Intl.PluralRules('en');
+const numberLabel=new Intl.NumberFormat('en',{maximumFractionDigits:2});
+function markerLabels(){
+  const ticks=(current.delay||0)/50,delay=markerTime();
+  const unit={one:'tick',few:'ticks',many:'ticks',other:'ticks'}[tickUnit.select(ticks)];
+  $('ticks').textContent=numberLabel.format(ticks)+' '+unit;
+  $('onset').textContent=delay?'Starts in '+numberLabel.format(delay)+' ms':'Starts now';
+  for(const [id,speed] of Object.entries(speeds))
+    $(id).setAttribute('aria-pressed',String(previewSpeed===speed));
+}
+for(const [id,speed] of Object.entries(speeds))$(id).onclick=()=>{
+  if(current.id.startsWith('@')){previewSpeed=speed;markerLabels();wave()}
+};
+function renderEdit(){
+  $('removeRule').hidden=!legacy||!current.id.startsWith('interact:');
+  $('focusID').textContent=$('focusID').title=current.id||'Test pulse';
+  $('editTag').textContent=current===sample?'Sample':current.on?'In profile':'Disabled';
+  $('gradeVal').textContent=current.grade+' of 3';
+  for(const b of document.querySelectorAll('[data-grade]'))b.setAttribute('aria-pressed',String(+b.dataset.grade===current.grade));
+  $('number').value=$('duration').value=current.ms;
+  $('duration').style.setProperty('--pos',(current.ms-150)/6+'%');
+  $('delayControl').hidden=!current.id.startsWith('@');
+  if(current.id.startsWith('@'))markerLabels();
+  $('delayNumber').value=$('delay').value=current.delay||0;
+  $('delay').style.setProperty('--pos',(current.delay||0)/20+'%');
+  $('list').querySelector('.entry.current')?.paint();
+  wave();
+}
+for(const b of document.querySelectorAll('[data-grade]'))b.onclick=()=>{current.grade=+b.dataset.grade;renderEdit()};
+$('duration').oninput=()=>{current.ms=+$('duration').value;renderEdit()};
+function changeDelay(ms){
+  if(!current.id.startsWith('@'))return;
+  if(!Number.isInteger(ms)||ms<0||ms>2000)status('Enter a whole number from 0 to 2,000 ms. The previous marker is unchanged.',true);
+  else current.delay=ms;
+  renderEdit();refreshExport();
+}
+$('delay').oninput=()=>changeDelay(+$('delay').value);
+$('delayNumber').onchange=()=>changeDelay($('delayNumber').valueAsNumber);
+$('number').onchange=()=>{
+  const ms=$('number').valueAsNumber;
+  if(!Number.isInteger(ms)||ms<150||ms>750)status('Enter a whole number from 150 to 750 ms. The previous duration is unchanged.',true);
+  else current.ms=ms;
+  renderEdit();
+};
+$('play').onclick=()=>{
+  wave();
+  const wait=markerTime(),start=performance.now()+wait,length=current.ms;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+    $('phase').textContent=(wait?'Starts in '+numberLabel.format(wait)+' ms':'Done')+' · '+length+' ms';
+    return;
+  }
+  const draw=now=>{
+    const time=Math.max(0,Math.min(length,now-start));
+    cursor(time*504/750);
+    $('phase').textContent=now<start?'Pulse in '+Math.ceil(start-now)+' ms':Math.round(time)+' / '+length+' ms';
+    if(time<length)frame=requestAnimationFrame(draw);
+    else $('phase').textContent='Done · '+length+' ms';
+  };
+  frame=requestAnimationFrame(draw);
+};
+function changeBusy(value){
+  busy=value;
+  for(const id of ['addJar','import','manual','choose'])$(id).disabled=value;
+  refreshExport();
+}
+function include(ids){
+  const fresh=[...ids].filter(id=>!events.has(id));
+  check(events.size+fresh.length<=MAX_EVENTS,'Too many events. Open a new tab.');
+  for(const id of fresh)events.set(id,{id,grade:1,ms:340,delay:0,on:false});
+  return fresh;
+}
+async function loadFiles(fileList){
+  const files=Array.from(fileList);
+  if(busy||!files.length)return;
+  if(files.length===1&&/\.txt$/i.test(files[0].name))return readTXT(files[0]);
+  if(files.length>MAX_FILES)return status('Add up to 12 archives at a time.',true);
+  const warnings=[],added=[];let skipped=0;
+  changeBusy(true);
+  try{
+    for(const [i,file] of files.entries()){
+      status('Reading archive '+(i+1)+' of '+files.length+'…');
+      try{
+        check(/\.(jar|zip)$/i.test(file.name),'Choose a JAR or ZIP file.');
+        const result=await readArchive(file);
+        skipped+=result.skipped;
+        const fresh=include(result.ids);
+        added.push(...fresh);
+        if(!result.ids.size)warnings.push(file.name+' · No supported events found.');
+      }catch(e){warnings.push(file.name+' — '+e.message)}
+    }
+    options();
+    if(added.length)tab(added[0].startsWith('@'),added[0]);
+    if(skipped)warnings.push('Unsupported files or IDs skipped · '+skipped+'.');
+    status(['New events · '+added.length+'. Check the boxes next to the events you want.',...warnings].join('\n'),warnings.length>0);
+  }finally{changeBusy(false)}
+}
+$('addJar').onclick=()=>$('files').click();
+$('files').onchange=()=>{loadFiles($('files').files);$('files').value=''};
+$('import').onclick=()=>$('profile').click();
+$('profile').onchange=()=>{readTXT($('profile').files[0]);$('profile').value=''};
+window.addEventListener('dragover',e=>{e.preventDefault();if(!document.querySelector('dialog[open]'))$('catalog').classList.add('drag')});
+window.addEventListener('dragleave',e=>{if(!e.relatedTarget)$('catalog').classList.remove('drag')});
+window.addEventListener('drop',e=>{
+  e.preventDefault();$('catalog').classList.remove('drag');
+  if(!document.querySelector('dialog[open]'))loadFiles(e.dataTransfer.files);
+});
+async function readTXT(file){
+  if(!file||busy)return;
+  changeBusy(true);
+  try{
+    check(file.size<=BYTE_LIMIT,'Profile exceeds 32,767 bytes. Remove some events before importing.');
+    const isLegacy=/^tandem-legacy\.txt$/i.test(file.name)||legacy&&!/^tandem-sounds\.txt$/i.test(file.name);
+    const {items,duplicates}=(isLegacy?parseLegacy:parseProfile)(await file.arrayBuffer());
+    if(!isLegacy)check(new Set([...events.keys(),...items.keys()]).size<=MAX_EVENTS,'Too many events for one profile.');
+    pending={items,isLegacy};
+    const broad=isLegacy?[...items.values()].filter(e=>e.on&&wideRule(e.id)).length:0;
+    $('summary').textContent=(isLegacy?'Forge 1.12.2 · Enabled events including defaults · '+[...items.values()].filter(e=>e.on).length:'Events in profile · '+items.size)+'.'+(duplicates?' Duplicate entries · '+duplicates+'. The last entry for each ID takes priority.':'')+(broad?' Check rules that apply to all entities in a mod. Enabled rules of this type · '+broad+'.':'');
+    $('mergeHelp').textContent=isLegacy?'The file will replace your Forge settings. Missing events will use their defaults. Your sounds and animations will stay unchanged.':'Imported events will be selected. Matching IDs will use the imported strength, duration and marker. All other settings will stay unchanged.';
+    $('confirm').showModal();
+  }catch(e){status(e.message,true)}
+  finally{changeBusy(false)}
+}
+$('merge').onclick=()=>{
+  if(!pending)return;
+  const {items,isLegacy}=pending,id=items.keys().next().value;
+  if(isLegacy)forge=items;
+  else for(const [key,value] of items)events.set(key,value);
+  pending=null;$('confirm').close();options();tab(isLegacy?'legacy':id.startsWith('@'),id);status('Profile loaded. Review the selected events before saving.');
+};
+$('confirm').onclose=()=>{pending=null};
+$('manual').onclick=()=>{
+  $('manualHelp').textContent=legacy?'Enter the ID shown when you hold G and right-click an entity, such as example:festival_host. Check the box to enable the new rule.':'Enter an exact sound ID or an animation ID starting with @. New events start disabled.';
+  $('manualID').value='';$('manualID').placeholder=legacy?'example:festival_host':animation?'@example:animation.Wave':'example:step';
+  $('manualError').textContent='';$('entry').showModal();
+};
+$('manualForm').onsubmit=e=>{
+  e.preventDefault();
+  const id=$('manualID').value.trim();
+  if(legacy){
+    if(!/^(?!minecraft:)[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(id)){
+      $('manualError').textContent='Enter an exact mod entity ID such as example:festival_host. Omit the interact: prefix.';return;
+    }
+    const key='interact:'+id;
+    if(!forge.has(key)){
+      if(serializeLegacy(forge).length+key.length+7>BYTE_LIMIT){$('manualError').textContent='The file is full. Remove some rules.';return}
+      forge.set(key,interaction(key));
+    }
+    $('entry').close();tab('legacy',key);return;
+  }
+  if(!validID(id)){$('manualError').textContent='Enter a mod ID such as example:step or @example:wave. Vanilla IDs are excluded.';return}
+  try{include([id])}catch(err){$('manualError').textContent=err.message;return}
+  $('entry').close();options();tab(id.startsWith('@'),id);refreshExport();
+};
+$('save').onclick=()=>{
+  const text=legacy?serializeLegacy(forge):serialize(events);
+  if(!text||text.length>BYTE_LIMIT||busy)return;
+  const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  const link=document.createElement('a');link.download=legacy?'tandem-legacy.txt':'tandem-sounds.txt';link.href=url;
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),20000);
+  status('Move '+link.download+' to the config folder in your game instance and '+(legacy?'restart the observer. Press F9 to start a new session.':'restart Minecraft.')+' Back up your previous file before replacing it.');
+};
+tab(false);refreshExport();
+</script>
+</body>
+</html>

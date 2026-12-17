@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "tandem_haptics",
+  "version": "0.4.0",
+  "name": "Tandem Haptics",
+  "description": "Personal haptics with an animated preview, individual event settings and optional local device control.",
+  "authors": [
+    "TTXSTM"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "io.github.ttxstm.tandem.Haptics"
+    ],
+    "voicechat": [
+      "io.github.ttxstm.tandem.VoiceHook"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": ">=0.119.2",
+    "tandem_wire": "0.4.0"
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/tandem-wire-0.4.0.jar"
+    }
+  ],
+  "suggests": {
+    "voicechat": "*"
+  },
+  "breaks": {
+    "local_haptics": "*",
+    "tandem_gestures": "*",
+    "tandem_bonds": "*"
+  },
+  "mixins": [
+    {
+      "config": "tandem-earned.mixins.json",
+      "environment": "client"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[Unit]
+Description=Local Love Spouse radio control for the game bridge
+
+[Socket]
+ListenSequentialPacket=/run/lovespouse-radio.sock
+SocketUser=root
+SocketGroup=tandem-radio
+SocketMode=0660
+Backlog=4
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

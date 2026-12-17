@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "tandem_wire",
+  "version": "0.4.0",
+  "name": "Tandem Events",
+  "description": "One-byte event format for Tandem clients and servers.",
+  "authors": [
+    "TTXSTM"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "io.github.ttxstm.tandem.wire.CuePacket$Init"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": ">=0.119.2"
+  }
+}

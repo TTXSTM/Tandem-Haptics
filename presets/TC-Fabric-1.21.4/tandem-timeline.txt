@@ -1,0 +1,75 @@
+# Tandem: Temptation Companions 1.3
+# animation length_ms first_marker_ms additional_markers_ms...
+@sexmod:animation.allie.deepthroat_fast 1200 240
+@sexmod:animation.allie.deepthroat_slow 2960 520
+@sexmod:animation.allie.reverse_cowgirl_fastc1 2167 42 583 1583
+@sexmod:animation.allie.reverse_cowgirl_fastc2 2167 42 583 1583
+@sexmod:animation.allie.reverse_cowgirl_fastc3 2167 42 583 1583
+@sexmod:animation.allie.reverse_cowgirl_fasts 1667 83 1125
+@sexmod:animation.allie.reverse_cowgirl_slow1 2375 292 1667
+@sexmod:animation.allie.reverse_cowgirl_slow2 2375 292 1667
+@sexmod:animation.allie.reverse_cowgirl_slow3 2375 292 1667
+@sexmod:animation.bia.anal_alt_fast 920 320 760
+@sexmod:animation.bia.anal_alt_slow 1480 1040
+@sexmod:animation.bia.anal_fast 920 80
+@sexmod:animation.bia.anal_slow 1480 400
+@sexmod:animation.bia.prone_doggy_hard1 2042 375
+@sexmod:animation.bia.prone_doggy_hard2 2042 375
+@sexmod:animation.bia.prone_doggy_hard3 2042 375
+@sexmod:animation.bia.prone_doggy_soft 1458 208
+@sexmod:animation.bia.sitting_alt_hard1 1792 667
+@sexmod:animation.bia.sitting_alt_hard2 1792 667
+@sexmod:animation.bia.sitting_alt_hard3 1792 667
+@sexmod:animation.bia.sitting_alt_soft 1458 333
+@sexmod:animation.ellie.carry_fast 750 83
+@sexmod:animation.ellie.carry_slow1 3167 83 1667
+@sexmod:animation.ellie.carry_slow2 3167 83 1667
+@sexmod:animation.ellie.carry_slow3 3167 83 1667
+@sexmod:animation.ellie.carry_slow4 1583 83
+@sexmod:animation.ellie.cowgirlfast 3400 800 2520
+@sexmod:animation.ellie.missionary_fast 1875 250
+@sexmod:animation.galath.corrupt_hard 1250 42
+@sexmod:animation.galath.corrupt_slow 1458 250
+@sexmod:animation.galath.corrupt_soft 1250 42
+@sexmod:animation.galath.double_holding_hard1 1500 125 625 1125
+@sexmod:animation.jenny.anal_fast 920 80
+@sexmod:animation.jenny.anal_slow 1480 400
+@sexmod:animation.jenny.blowjobsuck 6040 640 1680 3640 4760
+@sexmod:animation.jenny.blowjobthrust 1760 280
+@sexmod:animation.jenny.carry_fast 750 83
+@sexmod:animation.jenny.carry_slow1 3167 83 1667
+@sexmod:animation.jenny.carry_slow2 3167 83 1667
+@sexmod:animation.jenny.carry_slow3 3167 83 1667
+@sexmod:animation.jenny.carry_slow4 1583 83
+@sexmod:animation.jenny.cowgirlfast 3400 800 2520
+@sexmod:animation.jenny.deepthroat_fast 1200 240
+@sexmod:animation.jenny.deepthroat_slow 2960 520
+@sexmod:animation.jenny.doggyfast 1080 200
+@sexmod:animation.jenny.doggyslow 2320 440 1640
+@sexmod:animation.jenny.kobold_anal_hard 1417 250
+@sexmod:animation.jenny.kobold_anal_soft 1417 250
+@sexmod:animation.jenny.kobold_blowjob_fast 1000 83
+@sexmod:animation.jenny.kobold_blowjob_slow 2500 83 1208
+@sexmod:animation.jenny.kobold_blowjob_slow_r 2500 83 1208
+@sexmod:animation.jenny.mating_press_hard 1542 583
+@sexmod:animation.jenny.mating_press_soft 1667 167
+@sexmod:animation.jenny.missionary_fast 1875 250
+@sexmod:animation.jenny.missionary_slow 2917 500
+@sexmod:animation.jenny.paizuri_fast 1100 100
+@sexmod:animation.jenny.paizuri_slow 3375 875
+@sexmod:animation.jenny.prone_doggy_hard1 2042 375
+@sexmod:animation.jenny.prone_doggy_hard2 2042 375
+@sexmod:animation.jenny.prone_doggy_hard3 2042 375
+@sexmod:animation.jenny.prone_doggy_soft 1458 208
+@sexmod:animation.jenny.reverse_cowgirl_fastc1 2167 42 583 1583
+@sexmod:animation.jenny.reverse_cowgirl_fastc2 2167 42 583 1583
+@sexmod:animation.jenny.reverse_cowgirl_fastc3 2167 42 583 1583
+@sexmod:animation.jenny.reverse_cowgirl_fasts 1667 83 1125
+@sexmod:animation.jenny.reverse_cowgirl_slow1 2375 292 1667
+@sexmod:animation.jenny.reverse_cowgirl_slow2 2375 292 1667
+@sexmod:animation.jenny.reverse_cowgirl_slow3 2375 292 1667
+@sexmod:animation.jenny.sitting_fast 1458 458
+@sexmod:animation.jenny.sitting_slow 2000 833
+@sexmod:animation.jenny.touch_boobs_fast 1417 575
+@sexmod:animation.jenny.touch_boobs_slow 4250 2000
+@sexmod:animation.jenny.touch_boobs_slow1 2000 825

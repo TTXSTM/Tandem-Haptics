@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.ttxstm.tandem.neomixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["EarnedMixin", "MiningMixin", "PlaybackMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

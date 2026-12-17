@@ -1,0 +1,67 @@
+plugins {
+    id 'base'
+    id 'fabric-loom' version '1.10.5' apply false
+}
+
+subprojects {
+    apply plugin: 'java'
+    group = 'io.github.ttxstm'
+    version = '0.4.0'
+    base { archivesName = 'tandem-' + project.name }
+    repositories { mavenCentral() }
+    java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = project.name == 'legacy' ? 8 : 21
+    }
+    tasks.named('jar') { from rootProject.file('LICENSE') }
+}
+
+configure([project(':wire'),project(':haptics')]) {
+    apply plugin: 'fabric-loom'
+    dependencies {
+        minecraft 'com.mojang:minecraft:1.21.4'
+        mappings 'net.fabricmc:yarn:1.21.4+build.8:v2'
+        modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+        modImplementation 'net.fabricmc.fabric-api:fabric-api:0.119.4+1.21.4'
+    }
+}
+
+configure([project(':haptics')]) {
+    dependencies { implementation project(path: ':wire', configuration: 'namedElements') }
+    // fabric.mod.json explicitly declares the embedded production wire JAR.
+    tasks.named('jar') {
+        from(project(':wire').tasks.named('remapJar').flatMap { it.archiveFile }) { into 'META-INF/jars' }
+    }
+}
+
+project(':haptics') {
+    repositories { maven { url='https://maven.maxhenkel.de/repository/public' } }
+    dependencies { compileOnly 'de.maxhenkel.voicechat:voicechat-api:2.6.0' }
+}
+
+project(':paper') {
+    repositories { maven { url='https://repo.papermc.io/repository/maven-public/' } }
+    dependencies { compileOnly 'io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT' }
+}
+
+project(':legacy') {
+    repositories {
+        maven { url='https://maven.minecraftforge.net' }
+        maven { url='https://libraries.minecraft.net' }
+    }
+    dependencies {
+        compileOnly('net.minecraftforge:forge:1.12.2-14.23.5.2860:universal@jar') { transitive=false }
+        compileOnly('org.lwjgl.lwjgl:lwjgl:2.9.3') { transitive=false }
+    }
+}
+
+tasks.register('packages', Copy) {
+    into layout.buildDirectory.dir('distributions')
+    ['haptics','paper','legacy'].each { id ->
+        def part=project(':'+id)
+        def bundle=part.tasks.named(id in ['paper','legacy'] ? 'jar' : 'remapJar')
+        from(bundle.flatMap { it.archiveFile })
+    }
+}
+tasks.named('assemble') { dependsOn tasks.named('packages') }

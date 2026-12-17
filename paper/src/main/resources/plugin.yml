@@ -1,0 +1,7 @@
+name: TandemRelay
+version: '0.4.0'
+author: TTXSTM
+main: io.github.ttxstm.tandem.paper.TandemRelay
+api-version: '1.21.4'
+description: Sends opted-in clients a one-byte event for teleport warmups and skill levels.
+softdepend: [Essentials, AuraSkills, mcMMO]

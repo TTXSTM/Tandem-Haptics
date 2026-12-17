@@ -1,0 +1,26 @@
+[Unit]
+Description=Love Spouse local Bluetooth worker
+After=bluetooth.service
+Requires=lovespouse-radio.socket
+
+[Service]
+Type=simple
+DynamicUser=yes
+RuntimeDirectory=lovespouse
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=restart
+ExecStart=/usr/bin/python3 -I -u /opt/lovespouse/radio.py serve
+ExecStopPost=/usr/bin/python3 -I -u /opt/lovespouse/radio.py recover
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
+RestrictAddressFamilies=AF_UNIX AF_BLUETOOTH
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+NoNewPrivileges=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+TimeoutStopSec=15

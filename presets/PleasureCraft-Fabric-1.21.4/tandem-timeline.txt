@@ -1,0 +1,20 @@
+# Tandem: PleasureCraft a015b66
+# animation length_ms first_marker_ms additional_markers_ms...
+@pleasurecraft:animation.bia.anal_fast 920 80
+@pleasurecraft:animation.bia.anal_slow 1480 400
+@pleasurecraft:animation.bia.prone_doggy_hard1 2042 375
+@pleasurecraft:animation.bia.prone_doggy_hard2 2042 375
+@pleasurecraft:animation.bia.prone_doggy_hard3 2042 375
+@pleasurecraft:animation.bia.prone_doggy_soft 1458 208
+@pleasurecraft:animation.lucy.blowjob_fast 1760 280
+@pleasurecraft:animation.lucy.blowjob_slow 6040 640 1680 3640 4760
+@pleasurecraft:animation.lucy.blowjobsuck 6040 640 1680 3640 4760
+@pleasurecraft:animation.lucy.blowjobthrust 1760 280
+@pleasurecraft:animation.lucy.doggy_fast_hard 1080 200
+@pleasurecraft:animation.lucy.doggy_fast_soft 1080 200
+@pleasurecraft:animation.lucy.doggy_slow 2320 440 1640
+@pleasurecraft:animation.lucy.doggyfast_hard 1080 200
+@pleasurecraft:animation.lucy.doggyfast_soft 1080 200
+@pleasurecraft:animation.lucy.doggyslow 2320 440 1640
+@pleasurecraft:animation.lucy.paizuri_fast 1100 100
+@pleasurecraft:animation.lucy.paizuri_slow 3375 875
